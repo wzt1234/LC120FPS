@@ -11,7 +11,7 @@ workflows:
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
           clang -fobjc-arc -arch arm64 -isysroot "$SDK" -miphoneos-version-min=16.0 \
             -framework UIKit -framework QuartzCore -framework Foundation -framework CoreGraphics -framework PhotosUI \
-            -dynamiclib -o LC120FPS.dylib LC120FPS.m
+            -dynamiclib -o LC120FPS.dylib *.m
           file LC120FPS.dylib
           ls -lh LC120FPS.dylib
     artifacts:
