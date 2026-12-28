@@ -9,7 +9,7 @@ workflows:
       - name: Build dylib
         script: |
           SDK=$(xcrun --sdk iphoneos --show-sdk-path)
-          clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=16.0 \
+          clang -fobjc-arc -arch arm64 -isysroot "$SDK" -miphoneos-version-min=16.0 \
             -framework UIKit -framework QuartzCore -framework Foundation \
             -dynamiclib -o LC120FPS.dylib LC120FPS.m
           file LC120FPS.dylib
