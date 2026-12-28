@@ -7,7 +7,7 @@
 
 static IMP origPreferredFrameRateRangeSetter = NULL;
 static IMP origPreferredFramesPerSecondSetter = NULL;
-static IMP origInfoDictionary = NULL;
+
 
 static void swizzled_setPreferredFrameRateRange(id self, SEL _cmd, CAFrameRateRange range) {
     NSInteger maxFPS = UIScreen.mainScreen.maximumFramesPerSecond;
@@ -25,14 +25,6 @@ static void swizzled_setPreferredFramesPerSecond(id self, SEL _cmd, NSInteger fp
     ((void (*)(id, SEL, NSInteger))origPreferredFramesPerSecondSetter)(self, _cmd, fps);
 }
 
-static NSDictionary *swizzled_infoDictionary(id self, SEL _cmd) {
-    NSDictionary *dict = ((NSDictionary *(*)(id, SEL))origInfoDictionary)(self, _cmd);
-    if (dict[@"CADisableMinimumFrameDurationOnPhone"]) return dict;
-    NSMutableDictionary *m = [dict mutableCopy];
-    m[@"CADisableMinimumFrameDurationOnPhone"] = @YES;
-    m[@"CADisableMinimumFrameDuration"] = @YES;
-    return [m copy];
-}
 
 __attribute__((constructor))
 static void LC120FPSInit(void) {
@@ -42,8 +34,6 @@ static void LC120FPSInit(void) {
         if (m1) origPreferredFrameRateRangeSetter = method_setImplementation(m1, (IMP)swizzled_setPreferredFrameRateRange);
         Method m2 = class_getInstanceMethod(dl, @selector(setPreferredFramesPerSecond:));
         if (m2) origPreferredFramesPerSecondSetter = method_setImplementation(m2, (IMP)swizzled_setPreferredFramesPerSecond);
-        Method m3 = class_getInstanceMethod([NSBundle class], @selector(infoDictionary));
-        if (m3) origInfoDictionary = method_setImplementation(m3, (IMP)swizzled_infoDictionary);
         NSLog(@"[LC120FPS] loaded, maxFPS=%ld", (long)UIScreen.mainScreen.maximumFramesPerSecond);
     }
 }
