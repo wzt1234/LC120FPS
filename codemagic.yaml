@@ -1,0 +1,18 @@
+workflows:
+  build-dylib:
+    name: LC120FPS dylib
+    instance_type: mac_mini_m2
+    max_build_duration: 20
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build dylib
+        script: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+          clang -arch arm64 -isysroot "$SDK" -miphoneos-version-min=16.0 \
+            -framework UIKit -framework QuartzCore -framework Foundation \
+            -dynamiclib -o LC120FPS.dylib LC120FPS.m
+          file LC120FPS.dylib
+          ls -lh LC120FPS.dylib
+    artifacts:
+      - LC120FPS.dylib
