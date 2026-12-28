@@ -4,6 +4,7 @@
 //
 
 #import "LCATSharedConfig.h"
+#import <PhotosUI/PhotosUI.h>
 
 NS_ASSUME_NONNULL_BEGIN
 
