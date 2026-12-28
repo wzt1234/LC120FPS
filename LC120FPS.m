@@ -71,7 +71,7 @@ static void LC120FPSInit(void) {
         self->_label.userInteractionEnabled = NO;
         [win addSubview:self->_label];
         self->_link = [CADisplayLink displayLinkWithTarget:self selector:@selector(tick:)];
-        self->_link.preferredFrameRateRange = CAFrameRateRangeMake(30, 120, 120);
+        
         [self->_link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
         self->_last = CACurrentMediaTime();
     });
